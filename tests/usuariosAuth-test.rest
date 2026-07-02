@@ -1,0 +1,153 @@
+@baseURL = http://localhost:3000
+@adminEmail = admin@email.com
+@adopterEmail = adopter@email.com
+@adopter2Email = adopter2@email.com
+@password = 123456
+@adminToken = 
+@adopterToken = 
+
+### Rota publica inicial
+GET {{baseURL}}/
+
+### Criar usuario admin
+# @name criarAdmin
+POST {{baseURL}}/users
+Content-Type: application/json
+
+{
+  "name": "Admin",
+  "email": "{{adminEmail}}",
+  "password": "{{password}}",
+  "phone": "51999999999",
+  "role": "admin"
+}
+
+### Criar usuario adopter
+# @name criarAdopter
+POST {{baseURL}}/users
+Content-Type: application/json
+
+{
+  "name": "Adopter",
+  "email": "{{adopterEmail}}",
+  "password": "{{password}}",
+  "phone": "51888888888",
+  "role": "adopter"
+}
+
+### Criar segundo usuario adopter
+# @name criarAdopter2
+POST {{baseURL}}/users
+Content-Type: application/json
+
+{
+  "name": "Adopter 2",
+  "email": "{{adopter2Email}}",
+  "password": "{{password}}",
+  "phone": "51777777777",
+  "role": "adopter"
+}
+
+### Login admin
+POST {{baseURL}}/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{password}}"
+}
+
+### Login adopter
+POST {{baseURL}}/login
+Content-Type: application/json
+
+{
+  "email": "{{adopterEmail}}",
+  "password": "{{password}}"
+}
+
+### Admin lista usuarios
+GET {{baseURL}}/users
+Authorization: Bearer {{adminToken}}
+
+### Adopter tenta listar usuarios
+GET {{baseURL}}/users
+Authorization: Bearer {{adopterToken}}
+
+### Adopter busca proprio perfil
+GET {{baseURL}}/users/{{criarAdopter.response.body.$.id}}
+Authorization: Bearer {{adopterToken}}
+
+### Adopter tenta buscar admin
+GET {{baseURL}}/users/{{criarAdmin.response.body.$.id}}
+Authorization: Bearer {{adopterToken}}
+
+### Admin busca adopter
+GET {{baseURL}}/users/{{criarAdopter.response.body.$.id}}
+Authorization: Bearer {{adminToken}}
+
+### Admin busca usuario inexistente
+GET {{baseURL}}/users/999999
+Authorization: Bearer {{adminToken}}
+
+### Adopter atualiza proprio perfil
+PUT {{baseURL}}/users/{{criarAdopter.response.body.$.id}}
+Content-Type: application/json
+Authorization: Bearer {{adopterToken}}
+
+{
+  "name": "Adopter Atualizado",
+  "phone": "51666666666"
+}
+
+### Admin atualiza outro usuario
+PUT {{baseURL}}/users/{{criarAdopter2.response.body.$.id}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Adopter 2 Atualizado",
+  "phone": "51555555555"
+}
+
+### Adopter tenta alterar role
+PUT {{baseURL}}/users/{{criarAdopter.response.body.$.id}}
+Content-Type: application/json
+Authorization: Bearer {{adopterToken}}
+
+{
+  "role": "admin"
+}
+
+### Adopter tenta editar admin
+PUT {{baseURL}}/users/{{criarAdmin.response.body.$.id}}
+Content-Type: application/json
+Authorization: Bearer {{adopterToken}}
+
+{
+  "name": "Tentativa Indevida"
+}
+
+### Requisicao sem token em rota protegida
+GET {{baseURL}}/users
+
+### Criar usuario para deletar
+# @name criarUsuarioDeletavel
+POST {{baseURL}}/users
+Content-Type: application/json
+
+{
+  "name": "Usuario Deletavel",
+  "email": "deletavel@email.com",
+  "password": "{{password}}",
+  "phone": "51444444444",
+  "role": "adopter"
+}
+
+### Admin remove usuario
+DELETE {{baseURL}}/users/{{criarUsuarioDeletavel.response.body.$.id}}
+Authorization: Bearer {{adminToken}}
+
+### Adopter tenta remover admin
+DELETE {{baseURL}}/users/{{criarAdmin.response.body.$.id}}
+Authorization: Bearer {{adopterToken}}
