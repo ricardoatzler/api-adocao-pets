@@ -1,0 +1,127 @@
+@baseURL = http://localhost:3000
+@adminEmail = admin@email.com
+@adopterEmail = adopter@email.com
+@adopter2Email = adopter2@email.com
+@password = 123456
+@adminToken = 
+@adopterToken = 
+@adopter2Token = 
+
+### Login admin
+POST {{baseURL}}/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{password}}"
+}
+
+### Login adopter
+POST {{baseURL}}/login
+Content-Type: application/json
+
+{
+  "email": "{{adopterEmail}}",
+  "password": "{{password}}"
+}
+
+### Login adopter 2
+POST {{baseURL}}/login
+Content-Type: application/json
+
+{
+  "email": "{{adopter2Email}}",
+  "password": "{{password}}"
+}
+
+### Admin cria Milk 3 para adocao
+# @name criarMilk3
+POST {{baseURL}}/pets
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Milk 3",
+  "age": 5,
+  "species": "cat",
+  "size": "medium",
+  "description": "Branco do olho azul, com somente 3 patas"
+}
+
+### Listar pets disponiveis antes da adocao
+GET {{baseURL}}/pets/available
+
+### Adopter realiza adocao de Milk 3
+# @name criarAdocao
+POST {{baseURL}}/adoptions
+Content-Type: application/json
+Authorization: Bearer {{adopterToken}}
+
+{
+  "pet_id": {{criarMilk3.response.body.$.id}}
+}
+
+### Admin lista adocoes
+GET {{baseURL}}/adoptions
+Authorization: Bearer {{adminToken}}
+
+### Adopter tenta listar adocoes
+GET {{baseURL}}/adoptions
+Authorization: Bearer {{adopterToken}}
+
+### Sem token tenta listar adocoes
+GET {{baseURL}}/adoptions
+
+### Admin tenta realizar adocao
+POST {{baseURL}}/adoptions
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "pet_id": {{criarMilk3.response.body.$.id}}
+}
+
+### Mesmo adopter tenta adotar Milk 3 novamente
+POST {{baseURL}}/adoptions
+Content-Type: application/json
+Authorization: Bearer {{adopterToken}}
+
+{
+  "pet_id": {{criarMilk3.response.body.$.id}}
+}
+
+### Outro adopter tenta adotar Milk 3 ja adotado
+POST {{baseURL}}/adoptions
+Content-Type: application/json
+Authorization: Bearer {{adopter2Token}}
+
+{
+  "pet_id": {{criarMilk3.response.body.$.id}}
+}
+
+### Admin busca Milk 3 apos adocao
+GET {{baseURL}}/pets/{{criarMilk3.response.body.$.id}}
+Authorization: Bearer {{adminToken}}
+
+### Listar pets disponiveis apos adocao
+GET {{baseURL}}/pets/available
+
+### Admin tenta remover Milk 3 adotado
+DELETE {{baseURL}}/pets/{{criarMilk3.response.body.$.id}}
+Authorization: Bearer {{adminToken}}
+
+### Adopter tenta adotar pet inexistente
+POST {{baseURL}}/adoptions
+Content-Type: application/json
+Authorization: Bearer {{adopterToken}}
+
+{
+  "pet_id": 999999
+}
+
+### Adopter tenta adocao sem informar pet
+POST {{baseURL}}/adoptions
+Content-Type: application/json
+Authorization: Bearer {{adopterToken}}
+
+{}
