@@ -88,39 +88,39 @@ O banco possui três entidades principais:
 
 Representa os usuários do sistema.
 
-| Campo | Descrição |
-|---|---|
-| `id` | Identificador único |
-| `name` | Nome completo |
-| `email` | E-mail único |
-| `password` | Senha criptografada |
-| `phone` | Telefone |
-| `role` | Perfil do usuário: `admin` ou `adopter` |
+| Campo      | Descrição                               |
+| ---------- | --------------------------------------- |
+| `id`       | Identificador único                     |
+| `name`     | Nome completo                           |
+| `email`    | E-mail único                            |
+| `password` | Senha criptografada                     |
+| `phone`    | Telefone                                |
+| `role`     | Perfil do usuário: `admin` ou `adopter` |
 
 ### pets
 
 Representa os pets disponíveis ou adotados.
 
-| Campo | Descrição |
-|---|---|
-| `id` | Identificador único |
-| `name` | Nome do pet |
-| `age` | Idade aproximada |
-| `species` | Espécie |
-| `size` | Porte: `small`, `medium` ou `large` |
-| `status` | Situação: `available` ou `adopted` |
-| `description` | Descrição opcional |
+| Campo         | Descrição                           |
+| ------------- | ----------------------------------- |
+| `id`          | Identificador único                 |
+| `name`        | Nome do pet                         |
+| `age`         | Idade aproximada                    |
+| `species`     | Espécie                             |
+| `size`        | Porte: `small`, `medium` ou `large` |
+| `status`      | Situação: `available` ou `adopted`  |
+| `description` | Descrição opcional                  |
 
 ### adoptions
 
 Relaciona usuários e pets adotados.
 
-| Campo | Descrição |
-|---|---|
-| `id` | Identificador único |
-| `user_id` | ID do usuário que adotou |
-| `pet_id` | ID do pet adotado |
-| `adoption_date` | Data da adoção |
+| Campo           | Descrição                |
+| --------------- | ------------------------ |
+| `id`            | Identificador único      |
+| `user_id`       | ID do usuário que adotou |
+| `pet_id`        | ID do pet adotado        |
+| `adoption_date` | Data da adoção           |
 
 ## Execução
 
@@ -138,23 +138,23 @@ http://localhost:3000
 
 ## Rotas Públicas
 
-| Método | Rota | Descrição |
-|---|---|---|
-| `GET` | `/` | Rota inicial da API |
-| `POST` | `/users` | Cadastra um novo usuário |
-| `POST` | `/login` | Realiza login e retorna token JWT |
-| `GET` | `/pets/available` | Lista pets disponíveis para adoção |
+| Método | Rota              | Descrição                          |
+| ------ | ----------------- | ---------------------------------- |
+| `GET`  | `/`               | Rota inicial da API                |
+| `POST` | `/users`          | Cadastra um novo usuário           |
+| `POST` | `/login`          | Realiza login e retorna token JWT  |
+| `GET`  | `/pets/available` | Lista pets disponíveis para adoção |
 
 ## Rotas Protegidas De Usuários
 
 Todas exigem token JWT.
 
-| Método | Rota | Acesso | Descrição |
-|---|---|---|---|
-| `GET` | `/users` | `admin` | Lista todos os usuários |
-| `GET` | `/users/:id` | `admin` ou próprio `adopter` | Busca usuário por ID |
-| `PUT` | `/users/:id` | `admin` ou próprio `adopter` | Atualiza dados do usuário |
-| `DELETE` | `/users/:id` | `admin` | Remove um usuário |
+| Método   | Rota         | Acesso                       | Descrição                 |
+| -------- | ------------ | ---------------------------- | ------------------------- |
+| `GET`    | `/users`     | `admin`                      | Lista todos os usuários   |
+| `GET`    | `/users/:id` | `admin` ou próprio `adopter` | Busca usuário por ID      |
+| `PUT`    | `/users/:id` | `admin` ou próprio `adopter` | Atualiza dados do usuário |
+| `DELETE` | `/users/:id` | `admin`                      | Remove um usuário         |
 
 O campo `role` não pode ser atualizado via `PUT /users/:id`.
 
@@ -162,12 +162,12 @@ O campo `role` não pode ser atualizado via `PUT /users/:id`.
 
 Todas exigem token JWT e perfil `admin`.
 
-| Método | Rota | Descrição |
-|---|---|---|
-| `GET` | `/pets` | Lista todos os pets |
-| `GET` | `/pets/:id` | Busca pet por ID |
-| `POST` | `/pets` | Cadastra novo pet |
-| `PUT` | `/pets/:id` | Atualiza dados do pet |
+| Método   | Rota        | Descrição             |
+| -------- | ----------- | --------------------- |
+| `GET`    | `/pets`     | Lista todos os pets   |
+| `GET`    | `/pets/:id` | Busca pet por ID      |
+| `POST`   | `/pets`     | Cadastra novo pet     |
+| `PUT`    | `/pets/:id` | Atualiza dados do pet |
 | `DELETE` | `/pets/:id` | Remove pet disponível |
 
 Pets são cadastrados com `status` padrão `available`.
@@ -180,9 +180,9 @@ Pets com `status` igual a `adopted` não podem ser removidos.
 
 Todas exigem token JWT.
 
-| Método | Rota | Acesso | Descrição |
-|---|---|---|---|
-| `GET` | `/adoptions` | `admin` | Lista todas as adoções |
+| Método | Rota         | Acesso    | Descrição                |
+| ------ | ------------ | --------- | ------------------------ |
+| `GET`  | `/adoptions` | `admin`   | Lista todas as adoções   |
 | `POST` | `/adoptions` | `adopter` | Realiza adoção de um pet |
 
 Regras da adoção:
@@ -234,9 +234,9 @@ O token JWT contém:
 
 Os perfis utilizados são:
 
-| Perfil | Permissões |
-|---|---|
-| `admin` | Gerencia usuários, pets e lista adoções |
+| Perfil    | Permissões                                          |
+| --------- | --------------------------------------------------- |
+| `admin`   | Gerencia usuários, pets e lista adoções             |
 | `adopter` | Consulta e atualiza próprio perfil, realiza adoções |
 
 ## Testes Da API
@@ -287,14 +287,14 @@ Ordem recomendada dos testes:
 
 ## Scripts Disponíveis
 
-| Comando | Descrição |
-|---|---|
-| `npm run dev` | Inicia o servidor com Nodemon |
-| `npm start` | Inicia o servidor com Node |
-| `npm run lint` | Executa o ESLint |
-| `npm run lint:fix` | Corrige problemas possíveis do ESLint |
-| `npm run format` | Formata os arquivos com Prettier |
-| `npm run format:check` | Verifica formatação com Prettier |
+| Comando                | Descrição                             |
+| ---------------------- | ------------------------------------- |
+| `npm run dev`          | Inicia o servidor com Nodemon         |
+| `npm start`            | Inicia o servidor com Node            |
+| `npm run lint`         | Executa o ESLint                      |
+| `npm run lint:fix`     | Corrige problemas possíveis do ESLint |
+| `npm run format`       | Formata os arquivos com Prettier      |
+| `npm run format:check` | Verifica formatação com Prettier      |
 
 ## Estrutura Do Projeto
 
