@@ -45,7 +45,10 @@ async function atualizarPet(id, dadosPet) {
 
   valores.push(id);
 
-  await banco.query(`UPDATE pets SET ${campos.join(', ')} WHERE id = ?`, valores);
+  await banco.query(
+    `UPDATE pets SET ${campos.join(', ')} WHERE id = ?`,
+    valores
+  );
 }
 
 async function removerPet(id) {

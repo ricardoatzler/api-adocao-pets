@@ -22,7 +22,10 @@ function validarIdade(age) {
   const idade = Number(age);
 
   if (age === '' || age === null || !Number.isInteger(idade) || idade < 0) {
-    throw criarErro('Age deve ser um número inteiro maior ou igual a zero', 400);
+    throw criarErro(
+      'Age deve ser um número inteiro maior ou igual a zero',
+      400
+    );
   }
 
   return idade;
