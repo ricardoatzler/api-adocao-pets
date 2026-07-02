@@ -1,0 +1,115 @@
+@baseURL = http://localhost:3000
+@adminEmail = admin@email.com
+@adopterEmail = adopter@email.com
+@password = 123456
+@adminToken = 
+@adopterToken =
+
+### Login admin
+POST {{baseURL}}/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{password}}"
+}
+
+### Login adopter
+POST {{baseURL}}/login
+Content-Type: application/json
+
+{
+  "email": "{{adopterEmail}}",
+  "password": "{{password}}"
+}
+
+### Admin cria Milk
+# @name criarMilk
+POST {{baseURL}}/pets
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Milk",
+  "age": 5,
+  "species": "cat",
+  "size": "medium",
+  "description": "Branco do olho azul, com somente 3 patas"
+}
+
+### Listar pets disponiveis sem login
+GET {{baseURL}}/pets/available
+
+### Admin lista todos os pets
+GET {{baseURL}}/pets
+Authorization: Bearer {{adminToken}}
+
+### Admin busca Milk por ID
+GET {{baseURL}}/pets/{{criarMilk.response.body.$.id}}
+Authorization: Bearer {{adminToken}}
+
+### Admin atualiza Milk
+PUT {{baseURL}}/pets/{{criarMilk.response.body.$.id}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Milk Atualizado",
+  "age": 5,
+  "description": "Branco do olho azul, com somente 3 patas"
+}
+
+### Admin tenta alterar status manualmente
+PUT {{baseURL}}/pets/{{criarMilk.response.body.$.id}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "status": "adopted"
+}
+
+### Adopter tenta buscar pet por ID
+GET {{baseURL}}/pets/{{criarMilk.response.body.$.id}}
+Authorization: Bearer {{adopterToken}}
+
+### Adopter tenta criar pet
+POST {{baseURL}}/pets
+Content-Type: application/json
+Authorization: Bearer {{adopterToken}}
+
+{
+  "name": "Milk Tentativa",
+  "age": 5,
+  "species": "cat",
+  "size": "medium",
+  "description": "Tentativa de cadastro por adopter"
+}
+
+### Sem token tenta listar todos os pets
+GET {{baseURL}}/pets
+
+### Admin busca pet inexistente
+GET {{baseURL}}/pets/999999
+Authorization: Bearer {{adminToken}}
+
+### Admin cria Milk 2 para deletar
+# @name criarMilk2
+POST {{baseURL}}/pets
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Milk 2",
+  "age": 5,
+  "species": "cat",
+  "size": "medium",
+  "description": "Branco do olho azul, com somente 3 patas"
+}
+
+### Adopter tenta remover Milk
+DELETE {{baseURL}}/pets/{{criarMilk.response.body.$.id}}
+Authorization: Bearer {{adopterToken}}
+
+### Admin remove Milk 2
+DELETE {{baseURL}}/pets/{{criarMilk2.response.body.$.id}}
+Authorization: Bearer {{adminToken}}
