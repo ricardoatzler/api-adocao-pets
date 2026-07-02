@@ -45,7 +45,10 @@ async function atualizarUsuario(id, dadosUsuario) {
 
   valores.push(id);
 
-  await banco.query(`UPDATE users SET ${campos.join(', ')} WHERE id = ?`, valores);
+  await banco.query(
+    `UPDATE users SET ${campos.join(', ')} WHERE id = ?`,
+    valores
+  );
 }
 
 async function removerUsuario(id) {
